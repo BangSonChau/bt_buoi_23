@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "KmPrM2cmni8=",
+  "success": true,
+  "projectFilePath": "/run/media/shin/DATA/Son/Learning/BE_C#/buoi_21_lai/dotnet08_blazor_web/dotnet08_blazor_web.csproj",
+  "expectedPackageFiles": [
+    "/home/shin/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.15/microsoft.aspnetcore.app.internal.assets.10.0.15.nupkg.sha512",
+    "/home/shin/.nuget/packages/microsoft.aspnetcore.openapi/10.0.15/microsoft.aspnetcore.openapi.10.0.15.nupkg.sha512",
+    "/home/shin/.nuget/packages/microsoft.openapi/2.13.0/microsoft.openapi.2.13.0.nupkg.sha512"
+  ],
+  "logs": []
+}
