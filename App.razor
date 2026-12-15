@@ -1,19 +1,16 @@
-<CascadingAuthenticationState>
+<Router AppAssembly="@typeof(App).Assembly">
+  <Found Context="routeData">
+    <RouteView RouteData="@routeData" DefaultLayout="typeof(HomePageMaster)" />
 
-  <Router AppAssembly="@typeof(App).Assembly">
-    <Found Context="routeData">
-      <RouteView RouteData="@routeData" />
+    <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+  </Found>
 
-      <FocusOnNavigate RouteData="@routeData" Selector="h1" />
-    </Found>
+  <NotFound>
+    @* giao diện khi không tìm thấy route tương ứng file .razor có @page => định nghĩa route không có @page => component bình thường*@
 
-    <NotFound>
-      @* giao diện khi không tìm thấy route tương ứng file .razor có @page => định nghĩa route không có @page => component bình thường*@
-
-      <PageTitle>Not found</PageTitle>
-      <LayoutView>
-        <p>Sorry, there's nothing at thís address.</p>
-      </LayoutView>
-    </NotFound>
-  </Router>
-</CascadingAuthenticationState>
+    <PageTitle>Not found</PageTitle>
+    <LayoutView>
+      <p>Sorry, there's nothing at thís address.</p>
+    </LayoutView>
+  </NotFound>
+</Router>

@@ -1,0 +1,70 @@
+@page "/data-binding"
+
+<div class="container">
+  <h1>Data binding</h1>
+
+  <p class="badge bg-dark">@title</p>
+
+  <p class="badge bg-danger">@showMessage("Bang Son")</p>
+
+  <button class="btn btn-danger" @onclick="@changeName">Change name</button>
+
+  <div class="form-group">
+    <label for="newTitle" class="form-label">New Title</label>
+    <input type="text" class="form-control w-25" id="newTitle" @oninput="@(e => changeTitle(e))" />
+  </div>
+
+  <hr>
+
+  <h3>Two way binding</h3>
+  <div class="card">
+    <img src="https://i.pravatar.cc?u=@product.Id" alt="">
+    <div class="card-body">
+      <div class="card-title">@product.Name</div>
+      <div class="card-text">@product.Price</div>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Id</label>
+    <input type="text" class="form-control" @bind="@product.Id">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Name</label>
+    <input type="text" class="form-control" @bind="@product.Name">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Price</label>
+    <input type="text" class="form-control" @bind="@product.Price">
+  </div>
+</div>
+
+
+
+@code {
+  //MVVM - Model View ViewModel
+  //Dữ liệu xuất phát từ model -> hiển thị sang view -> nếu model thay đổi thì view thay đổi
+
+  private ProductModel product { get; set; } = new ProductModel()
+  {
+    Id = 1,
+    Name = "Iphone 14",
+    Price = 2000
+  };
+  private string title { get; set; } = "BangSon";
+
+  private string showMessage(string mess)
+  {
+    return @$"Hello {mess}";
+  }
+
+  public void changeName()
+  {
+    this.title = "BangSon changed";
+  }
+
+  public void changeTitle(ChangeEventArgs e)
+  {
+    this.title = e.Value?.ToString() ?? "";
+  }
+}
