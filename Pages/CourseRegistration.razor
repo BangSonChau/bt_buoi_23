@@ -1,0 +1,81 @@
+@page "/course-registration"
+
+<div class="card mx-auto my-4 p-4" style="max-width: 600px;">
+  <h4 class="text-center mb-3">Course Registration Form</h4>
+
+  <EditForm Model="@courseForm" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+      <label class="form-label">Full Name *</label>
+      <InputText class="form-control" placeholder="Enter your full name" @bind-Value="courseForm.FullName" />
+      <ValidationMessage For="@(() => courseForm.FullName)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email *</label>
+      <InputText class="form-control" placeholder="Enter your email" @bind-Value="courseForm.Email" />
+      <ValidationMessage For="@(() => courseForm.Email)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Phone Number *</label>
+      <InputText class="form-control" placeholder="Enter your phone number" @bind-Value="courseForm.PhoneNumber" />
+      <ValidationMessage For="@(() => courseForm.PhoneNumber)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Select Course *</label>
+      <InputSelect class="form-select" @bind-Value="courseForm.Course">
+        <option value="">Choose...</option>
+        <option value="C# Basic">C# Basic</option>
+        <option value="Blazor">Blazor</option>
+        <option value="ASP.NET Core">ASP.NET Core</option>
+      </InputSelect>
+      <ValidationMessage For="@(() => courseForm.Course)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label d-block">Study Mode *</label>
+      <InputRadioGroup @bind-Value="courseForm.StudyMode">
+        <div class="form-check form-check-inline">
+          <InputRadio Value="@("Online")" class="form-check-input" id="online" />
+          <label class="form-check-label" for="online">Online</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <InputRadio Value="@("Offline")" class="form-check-input" id="offline" />
+          <label class="form-check-label" for="offline">Offline</label>
+        </div>
+      </InputRadioGroup>
+      <ValidationMessage For="@(() => courseForm.StudyMode)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Preferred Start Date *</label>
+      <InputDate class="form-control" @bind-Value="courseForm.StartDate" />
+      <ValidationMessage For="@(() => courseForm.StartDate)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Comments or Notes</label>
+      <InputTextArea class="form-control" rows="4" placeholder="Enter any additional information" @bind-Value="courseForm.Comments" />
+    </div>
+
+    <div class="mb-3">
+      <InputCheckbox class="form-check-input" id="terms" @bind-Value="courseForm.AgreeToTerms" />
+      <label class="form-check-label" for="terms">I agree to the terms and conditions *</label>
+      <ValidationMessage For="@(() => courseForm.AgreeToTerms)" class="text-danger small" />
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Register</button>
+  </EditForm>
+</div>
+
+@code {
+  private CourseRegistrationForm courseForm = new CourseRegistrationForm();
+
+  private void HandleValidSubmit()
+  {
+    // Xử lý dữ liệu khi form hợp lệ
+  }
+}

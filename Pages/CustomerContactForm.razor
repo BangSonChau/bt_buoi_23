@@ -1,0 +1,67 @@
+@page "/contact-form"
+
+<div class="card mx-auto my-4 p-4" style="max-width: 600px;">
+  <h4 class="text-center mb-3">Customer Contact Form</h4>
+
+  <EditForm Model="@customerForm" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+      <label class="form-label">Full Name *</label>
+      <InputText class="form-control" placeholder="Enter your full name" @bind-Value="customerForm.FullName" />
+      <ValidationMessage For="@(() => customerForm.FullName)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email *</label>
+      <InputText class="form-control" placeholder="Enter your email" @bind-Value="customerForm.Email" />
+      <ValidationMessage For="@(() => customerForm.Email)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Phone Number *</label>
+      <InputText class="form-control" placeholder="Enter your phone number" @bind-Value="customerForm.PhoneNumber" />
+      <ValidationMessage For="@(() => customerForm.PhoneNumber)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Address</label>
+      <InputText class="form-control" placeholder="Enter your address" @bind-Value="customerForm.Address" />
+      <ValidationMessage For="@(() => customerForm.Address)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Message *</label>
+      <InputTextArea class="form-control" rows="4" placeholder="Enter your message" @bind-Value="customerForm.Message" />
+      <ValidationMessage For="@(() => customerForm.Message)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Select Service *</label>
+      <InputSelect class="form-select" @bind-Value="customerForm.Service">
+        <option value="">Choose...</option>
+        <option value="Web Development">Web Development</option>
+        <option value="Mobile App">Mobile App</option>
+        <option value="Consulting">Consulting</option>
+      </InputSelect>
+      <ValidationMessage For="@(() => customerForm.Service)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+      <InputCheckbox class="form-check-input" id="terms" @bind-Value="customerForm.AgreeToTerms" />
+      <label class="form-check-label" for="terms">I agree to the terms and conditions *</label>
+      <ValidationMessage For="@(() => customerForm.AgreeToTerms)" class="text-danger small" />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Submit</button>
+  </EditForm>
+</div>
+
+@code {
+  private CustomerForm customerForm = new CustomerForm();
+
+  private void HandleValidSubmit()
+  {
+    // Xử lý dữ liệu khi form hợp lệ
+  }
+}

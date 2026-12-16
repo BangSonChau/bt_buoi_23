@@ -9,7 +9,7 @@
     @* giao diện khi không tìm thấy route tương ứng file .razor có @page => định nghĩa route không có @page => component bình thường*@
 
     <PageTitle>Not found</PageTitle>
-    <LayoutView>
+    <LayoutView Layout="typeof(HomePageMaster)">
       <p>Sorry, there's nothing at thís address.</p>
     </LayoutView>
   </NotFound>
